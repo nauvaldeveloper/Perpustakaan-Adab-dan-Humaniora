@@ -1,5 +1,5 @@
 /* ==================================================
-   TAMBAHAN KATALOG DINAMIS (js/katalog.js)
+   TAMBAHAN: KATALOG DINAMIS (js/katalog.js) & TAUTAN PUSTAKAWAN
    File terpisah supaya style.css milik tim tidak berubah.
    Dimuat SETELAH style.css.
    ================================================== */
@@ -35,6 +35,47 @@
 .rincian .rincian-meta {
   margin-top: 8px;
   font-size: 13px;
+}
+
+/* ==================================================
+   TAUTAN "MASUK PUSTAKAWAN" DI FOOTER (ke admin.html)
+   ================================================== */
+.footer-bawah {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 20px;
+}
+
+.footer-bawah .hak-cipta {
+  margin-top: 0;
+}
+
+.tautan-pustakawan {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 14px;
+  text-decoration: none;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.tautan-pustakawan:hover,
+.tautan-pustakawan:focus-visible {
+  border-color: var(--kuning);
+  color: var(--kuning);
+}
+
+.tautan-pustakawan:focus-visible {
+  outline: 3px solid var(--kuning);
+  outline-offset: 2px;
 }
 
 .katalog-kosong {
