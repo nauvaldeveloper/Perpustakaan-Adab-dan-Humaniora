@@ -1,0 +1,46 @@
+/* ==================================================
+   TAMBAHAN KATALOG DINAMIS (js/katalog.js)
+   File terpisah supaya style.css milik tim tidak berubah.
+   Dimuat SETELAH style.css.
+   ================================================== */
+
+/* Kartu yang disembunyikan pencarian */
+.kartu-buku[hidden] {
+  display: none;
+}
+
+/* Status buku sedang dipinjam (pasangan .tersedia) */
+.dipinjam {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #fde7e4;
+  color: #b42318;
+  font-size: 12px;
+}
+
+/* Pengganti gambar kalau sampul kosong / gagal dimuat */
+.sampul-kosong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 192px;
+  padding: 16px;
+  background: var(--krem);
+  color: var(--abu);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Penerbit & ISBN di dalam "Lihat rincian" */
+.rincian .rincian-meta {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.katalog-kosong {
+  padding: 40px 16px;
+  border: 1px dashed var(--garis);
+  border-radius: 20px;
+  color: var(--abu);
+  text-align: center;
+}

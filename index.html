@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="katalog.css">
 </head>
 <body>
 
@@ -296,6 +297,9 @@
           <label for="f-diri">Pengembangan diri</label>
         </div>
 
+        <!-- 4 kartu di bawah ini cadangan: kalau data dari Google Sheets berhasil
+             dimuat, js/katalog.js menggantinya. Class kategori (fiksi, sains, ...)
+             tetap dipakai oleh filter CSS di atas. -->
         <div class="grid-4 grid-buku">
           <article class="kartu-buku fiksi">
             <img src="assets/buku/laut-bercerita.jpg" alt="Sampul buku Laut Bercerita" width="298" height="191">
@@ -474,5 +478,8 @@
     </div>
   </footer>
 
+  <!-- Katalog dinamis: data buku dari Google Sheets (dikelola di admin.html) -->
+  <script src="js/config.js"></script>
+  <script src="js/katalog.js"></script>
 </body>
 </html>

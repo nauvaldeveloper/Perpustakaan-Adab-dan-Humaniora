@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Koleksi Buku - Perpustakaan Adab dan Humaniora</title>
+  <link rel="icon" href="assets/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- ================= LOGIN ================= -->
+  <section class="login" id="layarLogin">
+    <form class="login-kartu" id="formLogin">
+      <img src="assets/logo.png" alt="" width="64" height="64">
+      <p class="label">Panel admin</p>
+      <h1>Koleksi Buku</h1>
+      <p class="login-teks">Masukkan PIN admin untuk mengelola data buku perpustakaan.</p>
+
+      <label for="pin">PIN admin</label>
+      <input type="password" id="pin" inputmode="numeric" autocomplete="current-password" required>
+
+      <button type="submit" class="tombol tombol-gelap tombol-penuh" id="tombolLogin">Masuk</button>
+      <p class="pesan-error" id="errorLogin" role="alert"></p>
+      <a class="tautan-kecil" href="index.html">← Kembali ke situs</a>
+    </form>
+  </section>
+
+  <!-- ================= DASHBOARD ================= -->
+  <div class="dashboard" id="layarDashboard" hidden>
+    <header class="topbar">
+      <div class="wadah topbar-isi">
+        <a class="merek" href="index.html">
+          <img src="assets/logo.png" alt="" width="40" height="40">
+          <span>Admin Perpustakaan<br><small>Adab dan Humaniora</small></span>
+        </a>
+        <div class="topbar-aksi">
+          <a class="tombol tombol-garis" href="index.html#katalog" target="_blank" rel="noopener">Lihat katalog ↗</a>
+          <button type="button" class="tombol tombol-kuning" id="tombolKeluar">Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wadah konten">
+      <div class="kepala">
+        <div>
+          <p class="label">Kelola koleksi</p>
+          <h2>Data Buku</h2>
+        </div>
+        <button type="button" class="tombol tombol-kuning tombol-tambah" id="tombolTambah">+ Tambah buku</button>
+      </div>
+
+      <dl class="statistik">
+        <div><dt>Total buku</dt><dd id="statTotal">-</dd></div>
+        <div><dt>Tersedia</dt><dd id="statTersedia">-</dd></div>
+        <div><dt>Dipinjam</dt><dd id="statDipinjam">-</dd></div>
+      </dl>
+
+      <div class="alat">
+        <div class="alat-cari">
+          <label for="cari" class="tersembunyi">Cari buku</label>
+          <input type="search" id="cari" placeholder="Cari judul, penulis, penerbit, atau ISBN...">
+        </div>
+        <label for="filterKategori" class="tersembunyi">Filter kategori</label>
+        <select id="filterKategori">
+          <option value="">Semua kategori</option>
+          <option>Fiksi</option>
+          <option>Sains</option>
+          <option>Sejarah</option>
+          <option>Pengembangan Diri</option>
+        </select>
+        <label for="filterStatus" class="tersembunyi">Filter status</label>
+        <select id="filterStatus">
+          <option value="">Semua status</option>
+          <option>Tersedia</option>
+          <option>Dipinjam</option>
+        </select>
+        <button type="button" class="tombol tombol-garis-gelap" id="tombolMuat">↻ Muat ulang</button>
+      </div>
+
+      <p class="info-hasil" id="infoHasil" aria-live="polite"></p>
+
+      <div class="tabel-wadah">
+        <table class="tabel">
+          <thead>
+            <tr>
+              <th scope="col">Sampul</th>
+              <th scope="col">Buku</th>
+              <th scope="col">Penulis</th>
+              <th scope="col">Tahun</th>
+              <th scope="col">Kategori</th>
+              <th scope="col">Status</th>
+              <th scope="col"><span class="tersembunyi">Aksi</span></th>
+            </tr>
+          </thead>
+          <tbody id="isiTabel"></tbody>
+        </table>
+        <p class="kosong" id="pesanKosong" hidden></p>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= FORM TAMBAH / EDIT ================= -->
+  <dialog class="dialog" id="dialogForm" aria-labelledby="judulForm">
+    <form id="formBuku" novalidate>
+      <div class="dialog-kepala">
+        <h3 id="judulForm">Tambah buku</h3>
+        <button type="button" class="tombol-tutup" data-tutup aria-label="Tutup">×</button>
+      </div>
+
+      <div class="dialog-isi">
+        <div class="grid-form">
+          <div class="field field-penuh">
+            <label for="fJudul">Judul buku *</label>
+            <input type="text" id="fJudul" maxlength="200" required placeholder="Contoh: Laskar Pelangi">
+          </div>
+          <div class="field">
+            <label for="fPenulis">Penulis *</label>
+            <input type="text" id="fPenulis" maxlength="150" required placeholder="Contoh: Andrea Hirata">
+          </div>
+          <div class="field">
+            <label for="fPenerbit">Penerbit *</label>
+            <input type="text" id="fPenerbit" maxlength="150" required placeholder="Contoh: Bentang Pustaka">
+          </div>
+          <div class="field">
+            <label for="fTahun">Tahun terbit *</label>
+            <input type="number" id="fTahun" min="1000" required placeholder="Contoh: 2005">
+          </div>
+          <div class="field">
+            <label for="fIsbn">ISBN</label>
+            <input type="text" id="fIsbn" maxlength="20" placeholder="Contoh: 978-979-3062-79-2">
+          </div>
+          <div class="field">
+            <label for="fKategori">Kategori *</label>
+            <select id="fKategori" required>
+              <option value="">Pilih kategori</option>
+              <option>Fiksi</option>
+              <option>Sains</option>
+              <option>Sejarah</option>
+              <option>Pengembangan Diri</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fStatus">Status</label>
+            <select id="fStatus">
+              <option>Tersedia</option>
+              <option>Dipinjam</option>
+            </select>
+          </div>
+          <div class="field field-penuh">
+            <label for="fSinopsis">Sinopsis</label>
+            <textarea id="fSinopsis" maxlength="3000" rows="4" placeholder="Ringkasan cerita atau isi buku..."></textarea>
+          </div>
+          <div class="field field-penuh">
+            <label for="fSampul" id="labelSampul">Sampul buku *</label>
+            <div class="sampul-baris">
+              <img id="pratinjau" class="pratinjau" alt="Pratinjau sampul" hidden>
+              <div class="sampul-input">
+                <input type="file" id="fSampul" accept="image/jpeg,image/png,image/webp,image/gif">
+                <small id="catatanSampul">JPG, PNG, WEBP, atau GIF. Gambar otomatis dikecilkan sebelum diunggah.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="pesan-error" id="errorForm" role="alert"></p>
+      </div>
+
+      <div class="dialog-kaki">
+        <button type="button" class="tombol tombol-garis-gelap" data-tutup>Batal</button>
+        <button type="submit" class="tombol tombol-gelap" id="tombolSimpan">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ================= KONFIRMASI HAPUS ================= -->
+  <dialog class="dialog dialog-kecil" id="dialogHapus" aria-labelledby="judulHapus">
+    <div class="dialog-kepala">
+      <h3 id="judulHapus">Hapus buku?</h3>
+    </div>
+    <div class="dialog-isi">
+      <p>Buku <strong id="hapusJudul"></strong> akan dihapus dari katalog beserta file sampulnya. Tindakan ini tidak bisa dibatalkan.</p>
+      <p class="pesan-error" id="errorHapus" role="alert"></p>
+    </div>
+    <div class="dialog-kaki">
+      <button type="button" class="tombol tombol-garis-gelap" data-tutup>Batal</button>
+      <button type="button" class="tombol tombol-merah" id="tombolHapusYa">Ya, hapus</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
