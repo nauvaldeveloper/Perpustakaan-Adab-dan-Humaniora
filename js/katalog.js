@@ -3,22 +3,32 @@
    Mengambil daftar buku dari Google Sheets (API di js/config.js) lalu
    mengganti kartu statis di HTML. Kalau API gagal, kartu statis tetap tampil.
 
-   Filter kategori tetap memakai CSS ORANG 4 (radio + class kategori di kartu);
-   JS menambahkan pencarian dan menghitung jumlah hasil.
+   Tombol filter kategori dibuat dari KATEGORI di js/config.js dan filternya
+   dijalankan JS (bersama pencarian & jumlah hasil). Tampilan tombol tetap
+   memakai gaya .chips milik ORANG 4. Tanpa JS, filter CSS 4 kategori di
+   index.html tetap berfungsi untuk kartu cadangan.
    ================================================== */
 (function () {
   'use strict';
 
   const CACHE_KEY = 'perpus_katalog_cache';
-  const KATEGORI_CLASS = { 'Fiksi': 'fiksi', 'Sains': 'sains', 'Sejarah': 'sejarah', 'Pengembangan Diri': 'diri' };
-  const KATEGORI_LABEL = { 'Pengembangan Diri': 'Pengembangan diri' };
+  const DAFTAR = typeof KATEGORI === 'undefined' ? [] : KATEGORI;
+  const KATEGORI_CLASS = {};
+  const KATEGORI_LABEL = {};
+  DAFTAR.forEach(function (k) {
+    KATEGORI_CLASS[k.nama] = k.kelas;
+    KATEGORI_LABEL[k.nama] = k.label || k.nama;
+  });
 
   const katalog = document.getElementById('katalog');
   if (!katalog) return;
   const grid = katalog.querySelector('.grid-buku');
   const cari = document.getElementById('cari');
-  const radios = katalog.querySelectorAll('input.filter[name="kategori"]');
+  const chips = katalog.querySelector('.chips');
   const teksHasil = katalog.querySelectorAll('.jumlah-hasil span');
+  let kategoriAktif = 'semua';
+
+  if (chips && DAFTAR.length) buatFilter();
 
   // Pesan kalau tidak ada buku yang cocok
   const kosong = document.createElement('p');
@@ -120,24 +130,58 @@
     return /^https:\/\//.test(src) || /^assets\/[\w\-./]+$/.test(src) ? src : '';
   }
 
+  // ---------- Filter kategori ----------
+
+  /** Ganti radio + label statis (4 kategori) dengan tombol untuk semua kategori. */
+  function buatFilter() {
+    katalog.querySelectorAll('input.filter[name="kategori"]').forEach(function (r) { r.remove(); });
+
+    const pilihan = [{ kelas: 'semua', label: 'Semua' }].concat(DAFTAR);
+    chips.setAttribute('role', 'radiogroup');
+    chips.setAttribute('aria-label', 'Filter kategori');
+    chips.replaceChildren.apply(chips, pilihan.map(function (k) {
+      const label = document.createElement('label');
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = 'kategori';
+      radio.value = k.kelas;
+      radio.className = 'tersembunyi filter';
+      radio.checked = k.kelas === 'semua';
+      radio.addEventListener('change', function () {
+        kategoriAktif = radio.value;
+        chips.querySelectorAll('label').forEach(function (l) { l.classList.toggle('aktif', l === label); });
+        update();
+      });
+      label.append(radio, k.label || k.nama);
+      if (radio.checked) label.classList.add('aktif');
+      return label;
+    }));
+
+    // Pemilih teks "x buku ditemukan" di style.css bergantung pada radio #f-semua yang sudah
+    // dihapus; cukup tampilkan satu teks saja.
+    teksHasil.forEach(function (span, i) { span.hidden = i > 0; });
+  }
+
   // ---------- Pencarian & jumlah hasil ----------
 
   if (cari) cari.addEventListener('input', update);
-  radios.forEach(function (r) { r.addEventListener('change', update); });
+  // Radio statis (kalau buatFilter tidak jalan) tetap memakai filter CSS; JS cukup menghitung.
+  katalog.querySelectorAll('input.filter[id^="f-"]').forEach(function (r) {
+    r.addEventListener('change', function () { kategoriAktif = r.id.replace(/^f-/, ''); update(); });
+  });
   update(); // pencarian langsung jalan untuk kartu statis / cache sambil menunggu server
 
   function update() {
     const q = cari ? cari.value.trim().toLowerCase() : '';
-    const checked = katalog.querySelector('input.filter[name="kategori"]:checked');
-    const kat = checked ? checked.id.replace(/^f-/, '') : 'semua';
+    const kat = kategoriAktif;
 
     let jumlah = 0;
     grid.querySelectorAll('.kartu-buku').forEach(function (card) {
       // kartu statis (tanpa data-cari) dicari dari teksnya
       const teks = card.dataset.cari || card.textContent.toLowerCase();
       const cocokCari = !q || teks.indexOf(q) !== -1;
-      card.hidden = !cocokCari;
       const cocokKategori = kat === 'semua' || card.classList.contains(kat);
+      card.hidden = !(cocokCari && cocokKategori);
       if (cocokCari && cocokKategori) jumlah++;
     });
 

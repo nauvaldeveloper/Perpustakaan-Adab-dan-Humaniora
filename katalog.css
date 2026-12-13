@@ -9,6 +9,39 @@
   display: none;
 }
 
+/* Tombol filter kategori buatan js/katalog.js (radio ada di dalam label) */
+#katalog .chips label {
+  position: relative; /* radio tersembunyi tetap di dalam tombolnya */
+  white-space: nowrap;
+}
+
+#katalog .chips label.aktif {
+  border-color: var(--gelap);
+}
+
+#katalog .chips label:has(input:focus-visible) {
+  outline: 3px solid #b58900;
+  outline-offset: 2px;
+}
+
+/* HP: 14 tombol cukup satu baris yang bisa digeser */
+@media (max-width: 640px) {
+  #katalog .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 4px 4px 8px;
+    scrollbar-width: none;
+  }
+
+  #katalog .chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  #katalog .chips label {
+    flex: none;
+  }
+}
+
 /* Status buku sedang dipinjam (pasangan .tersedia) */
 .dipinjam {
   padding: 4px 8px;

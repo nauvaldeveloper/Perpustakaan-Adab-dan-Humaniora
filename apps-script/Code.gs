@@ -43,7 +43,12 @@ const BOOK_HEADERS = [
   'ID', 'Judul', 'Penulis', 'Penerbit', 'Tahun', 'ISBN', 'Kategori', 'Sinopsis',
   'Sampul URL', 'Sampul File ID', 'Status', 'Dibuat', 'Diubah'
 ];
-const KATEGORI_LIST = ['Fiksi', 'Sains', 'Sejarah', 'Pengembangan Diri'];
+// Harus sama dengan KATEGORI di js/config.js. Setelah diubah: tempel ulang, jalankan setupSheet()
+// (memperbarui dropdown di sheet), lalu deploy versi baru.
+const KATEGORI_LIST = [
+  'Fiksi', 'Nonfiksi', 'Sastra', 'Bahasa', 'Sejarah', 'Agama & Studi Islam', 'Filsafat',
+  'Politik', 'Sosial & Budaya', 'Sains', 'Pengembangan Diri', 'Referensi', 'Umum'
+];
 const STATUS_LIST = ['Tersedia', 'Dipinjam'];
 const COVER_FOLDER_NAME = 'Sampul Buku - Perpustakaan FAH';
 

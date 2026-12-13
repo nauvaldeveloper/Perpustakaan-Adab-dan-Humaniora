@@ -35,6 +35,12 @@
   let loading = false;
   let previewUrl = null;
 
+  // Pilihan kategori (filter & form) dari KATEGORI di js/config.js
+  KATEGORI.forEach(function (k) {
+    el.filterKategori.append(new Option(k.nama, k.nama));
+    el.fKategori.append(new Option(k.nama, k.nama));
+  });
+
   // ---------- API ----------
 
   async function apiPost(action, body) {
